@@ -2,14 +2,11 @@
 # re-run the package script (it is run_onchange and hashes this file).
 zypper:
   repos:
-    # alias: url   (the stock openSUSE oss/non-oss/update/openh264 repos come with the install)
     packman: https://ftp.gwdg.de/pub/linux/misc/packman/suse/openSUSE_Tumbleweed/
     home_neifua_Noctalia: https://download.opensuse.org/repositories/home:/neifua:/Noctalia/openSUSE_Tumbleweed/
     librewolf: https://repo.librewolf.net/
     netbird: https://pkgs.netbird.io/yum/
     packages-microsoft-com-prod: https://packages.microsoft.com/opensuse/15/prod/
-    shells_zsh-users_zsh-autosuggestions: https://download.opensuse.org/repositories/shells:/zsh-users:/zsh-autosuggestions/openSUSE_Tumbleweed/
-    shells_zsh-users_zsh-syntax-highlighting: https://download.opensuse.org/repositories/shells:/zsh-users:/zsh-syntax-highlighting/openSUSE_Tumbleweed/
     Documentation_Tools: https://download.opensuse.org/repositories/Documentation:/Tools/openSUSE_Tumbleweed/
   nvidia_repo: https://download.nvidia.com/opensuse/tumbleweed
 
@@ -95,7 +92,6 @@ zypper:
       - qemu-x86
       - xorriso
       - evtest
-      # -devel libs (niri/quickshell/wlroots-style builds)
       - cairo-devel
       - fontconfig-devel
       - freetype2-devel
@@ -129,8 +125,5 @@ zypper:
     nvidia:
       - nvidia-open-driver-G07-signed-kmp-meta
 
-  # Installed from upstream .rpm downloads (not in any repo)
   upstream_rpms:
-    bitwarden: "https://bitwarden.com/download/?app=desktop&platform=linux&variant=rpm"
     vesktop: "github:Vencord/Vesktop:x86_64.rpm"
-    trilium: "github:TriliumNext/Trilium:linux-x64.rpm"
