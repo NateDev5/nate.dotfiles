@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# Adds zypper repos and installs packages. Re-runs whenever packages.yaml changes.
 # packages.yaml hash: {{ include ".chezmoidata/packages.yaml" | sha256sum }}
 set -euo pipefail
 command -v zypper >/dev/null || { echo "zypper not found, skipping package install"; exit 0; }
@@ -41,7 +40,7 @@ gh_asset() {  # owner/repo  suffix
   curl -fsSL "https://api.github.com/repos/$1/releases/latest" \
     | grep -oE '"browser_download_url": *"[^"]+"' | cut -d'"' -f4 | grep -E "$2\$" | head -1
 }
-install_rpm() {  # name  source
+install_rpm() {
   local name="$1" src="$2" url
   if rpm -q "$name" &>/dev/null || [ "$name" = bitwarden -a -d /opt/Bitwarden ]; then echo "$name already installed"; return; fi
   case "$src" in

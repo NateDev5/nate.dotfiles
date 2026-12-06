@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# One-time system configuration: shell, groups, services, greeter.
 set -euo pipefail
 
 echo ">>> Default shell -> zsh"

@@ -1,5 +1,9 @@
-# Neovim config lives in its own repo
 [".config/nvim"]
     type = "git-repo"
     url = "https://github.com/NateDev5/nate.nvim.git"
+    refreshPeriod = "168h"
+
+[".local/share/noctalia-plugins/zypper-widget"]
+    type = "git-repo"
+    url = "https://github.com/NateDev5/noctalia-zypper-widget.git"
     refreshPeriod = "168h"

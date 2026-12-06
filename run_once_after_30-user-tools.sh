@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# Tools installed per-user outside of zypper.
 set -euo pipefail
 mkdir -p "$HOME/.local/bin"
 

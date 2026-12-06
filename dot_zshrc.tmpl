@@ -20,10 +20,9 @@ eval "$(zoxide init zsh)"
 eval "$(starship init zsh)"
 
 export NVM_DIR="$HOME/.config/nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
 
-# fnm
 FNM_PATH="{{ .chezmoi.homeDir }}/.local/share/fnm"
 if [ -d "$FNM_PATH" ]; then
   export PATH="$FNM_PATH:$PATH"
@@ -31,5 +30,4 @@ if [ -d "$FNM_PATH" ]; then
 fi
 
 
-# Added by Antigravity CLI installer
 export PATH="{{ .chezmoi.homeDir }}/.local/bin:$PATH"
