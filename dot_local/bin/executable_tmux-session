@@ -1,0 +1,4 @@
+#!/bin/sh
+s=$(tmux list-sessions -F '#{session_attached} #{session_name}' 2>/dev/null | awk '$1 == 0 { print $2; exit }')
+[ -n "$s" ] && exec tmux attach-session -t "$s"
+exec tmux new-session

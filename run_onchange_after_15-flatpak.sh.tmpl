@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# flatpak list hash: {{ .flatpak | toJson | sha256sum }}
+set -euo pipefail
+command -v flatpak >/dev/null || { echo "flatpak not found, skipping"; exit 0; }
+
+echo ">>> Flatpak apps"
+sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+sudo flatpak install -y --noninteractive flathub \
+{{- range .flatpak }}
+  {{ . }} \
+{{- end }}
+  || echo "!!! some flatpaks failed to install, check output above"

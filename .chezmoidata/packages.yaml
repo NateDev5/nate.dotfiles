@@ -28,8 +28,6 @@ zypper:
       - jetbrains-mono-fonts
     shell:
       - zsh
-      - zsh-autosuggestions
-      - zsh-syntax-highlighting
       - fzf
       - zoxide
       - bat
@@ -122,8 +120,12 @@ zypper:
       - nvme-cli
       - numactl
       - brightnessctl
+      - flatpak
     nvidia:
       - nvidia-open-driver-G07-signed-kmp-meta
 
   upstream_rpms:
     vesktop: "github:Vencord/Vesktop:x86_64.rpm"
+
+flatpak:
+  - com.bitwarden.desktop

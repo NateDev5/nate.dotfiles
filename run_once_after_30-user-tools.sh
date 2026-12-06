@@ -28,3 +28,12 @@ if [ ! -x "$HOME/.local/share/azure-cli-venv/bin/az" ]; then
   "$HOME/.local/share/azure-cli-venv/bin/pip" install -q azure-cli
   ln -sf "$HOME/.local/share/azure-cli-venv/bin/az" "$HOME/.local/bin/az"
 fi
+
+echo ">>> JetBrains Toolbox"
+TOOLBOX_DIR="$HOME/.local/opt/jetbrains-toolbox"
+if [ ! -x "$TOOLBOX_DIR/bin/jetbrains-toolbox" ]; then
+  mkdir -p "$TOOLBOX_DIR"
+  curl -fsSL "https://data.services.jetbrains.com/products/download?platform=linux&code=TBA" \
+    | tar -xz -C "$TOOLBOX_DIR" --strip-components=1
+  ln -sf "$TOOLBOX_DIR/bin/jetbrains-toolbox" "$HOME/.local/bin/jetbrains-toolbox"
+fi
