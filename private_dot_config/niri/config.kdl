@@ -64,6 +64,24 @@ input {
     position x=1280 y=0
 }
 
+output "HDMI-A-2" {
+	mode "3440x1440@59.973"
+	scale 1
+	transform "normal"
+	position x=0 y=0
+}
+
+output "DP-5" {
+	mode "3840x2160@59.997"
+	scale 1.3
+	transform "normal"
+	position x=-2954 y=0
+}
+
+debug { 
+	disable-direct-scanout 
+}
+
 // https://niri-wm.github.io/niri/Configuration:-Layout
 layout {
     gaps 10
@@ -272,6 +290,8 @@ binds {
     Mod+J     { focus-window-down; }
     Mod+K     { focus-window-up; }
     Mod+L     { focus-column-right; }
+
+	Mod+S { spawn "noctalia" "msg" "screenshot-region"; }
 
     Mod+Ctrl+Left  { move-column-left; }
     Mod+Ctrl+Down  { move-window-down; }

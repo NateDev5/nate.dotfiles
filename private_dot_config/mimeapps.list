@@ -1,0 +1,7 @@
+[Default Applications]
+x-scheme-handler/bitwarden=bitwarden.desktop
+x-scheme-handler/jetbrains=jetbrainsd.desktop
+x-scheme-handler/discord=vesktop.desktop
+x-scheme-handler/rpi-imager=com.raspberrypi.rpi-imager-uri-handler.desktop
+
+[Added Associations]

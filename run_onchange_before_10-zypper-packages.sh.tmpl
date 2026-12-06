@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+# Adds zypper repos and installs packages. Re-runs whenever packages.yaml changes.
+# packages.yaml hash: {{ include ".chezmoidata/packages.yaml" | sha256sum }}
+set -euo pipefail
+command -v zypper >/dev/null || { echo "zypper not found, skipping package install"; exit 0; }
+
+echo ">>> Adding zypper repositories"
+existing="$(zypper -q lr -u | awk -F'|' 'NR>2{gsub(/ /,"",$NF); print $NF}')"
+add_repo() {
+  local alias="$1" url="$2"
+  if grep -qxF "$url" <<<"$existing" || zypper -q lr "$alias" &>/dev/null; then return; fi
+  sudo zypper -n ar -f -p 90 "$url" "$alias"
+}
+{{- range $alias, $url := .zypper.repos }}
+add_repo {{ $alias | quote }} {{ $url | quote }}
+{{- end }}
+{{- if .nvidia }}
+add_repo NVIDIA {{ .zypper.nvidia_repo | quote }}
+{{- end }}
+
+sudo rpm --import https://packages.microsoft.com/keys/microsoft.asc 2>/dev/null || true
+sudo zypper -n --gpg-auto-import-keys refresh
+
+echo ">>> Switching multimedia packages to Packman"
+sudo zypper -n dup --from packman --allow-vendor-change || true
+
+echo ">>> Installing packages"
+sudo zypper -n install --auto-agree-with-licenses \
+{{- range $group, $pkgs := .zypper.packages }}
+{{-   if or (ne $group "nvidia") $.nvidia }}
+{{-     range $pkgs }}
+  {{ . }} \
+{{-     end }}
+{{-   end }}
+{{- end }}
+  || echo "!!! some packages failed to install, check output above"
+
+echo ">>> Installing upstream RPMs"
+tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT
+gh_asset() {  # owner/repo  suffix
+  curl -fsSL "https://api.github.com/repos/$1/releases/latest" \
+    | grep -oE '"browser_download_url": *"[^"]+"' | cut -d'"' -f4 | grep -E "$2\$" | head -1
+}
+install_rpm() {  # name  source
+  local name="$1" src="$2" url
+  if rpm -q "$name" &>/dev/null || [ "$name" = bitwarden -a -d /opt/Bitwarden ]; then echo "$name already installed"; return; fi
+  case "$src" in
+    github:*) IFS=: read -r _ repo suffix <<<"$src"; url="$(gh_asset "$repo" "$suffix")" ;;
+    *) url="$src" ;;
+  esac
+  curl -fL -o "$tmp/$name.rpm" "$url"
+  sudo zypper -n install --allow-unsigned-rpm "$tmp/$name.rpm"
+}
+{{- range $name, $src := .zypper.upstream_rpms }}
+install_rpm {{ $name | quote }} {{ $src | quote }}
+{{- end }}

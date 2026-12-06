@@ -1,0 +1,136 @@
+# Packages to install with zypper. Edit this file and `chezmoi apply` will
+# re-run the package script (it is run_onchange and hashes this file).
+zypper:
+  repos:
+    # alias: url   (the stock openSUSE oss/non-oss/update/openh264 repos come with the install)
+    packman: https://ftp.gwdg.de/pub/linux/misc/packman/suse/openSUSE_Tumbleweed/
+    home_neifua_Noctalia: https://download.opensuse.org/repositories/home:/neifua:/Noctalia/openSUSE_Tumbleweed/
+    librewolf: https://repo.librewolf.net/
+    netbird: https://pkgs.netbird.io/yum/
+    packages-microsoft-com-prod: https://packages.microsoft.com/opensuse/15/prod/
+    shells_zsh-users_zsh-autosuggestions: https://download.opensuse.org/repositories/shells:/zsh-users:/zsh-autosuggestions/openSUSE_Tumbleweed/
+    shells_zsh-users_zsh-syntax-highlighting: https://download.opensuse.org/repositories/shells:/zsh-users:/zsh-syntax-highlighting/openSUSE_Tumbleweed/
+    Documentation_Tools: https://download.opensuse.org/repositories/Documentation:/Tools/openSUSE_Tumbleweed/
+  nvidia_repo: https://download.nvidia.com/opensuse/tumbleweed
+
+  packages:
+    desktop:
+      - niri
+      - noctalia
+      - greetd
+      - sddm-qt6
+      - rofi
+      - SwayNotificationCenter
+      - xdg-desktop-portal-kde6
+      - ghostty
+      - dolphin
+      - ark
+      - okular
+      - kdeconnect-kde
+      - power-profiles-daemon
+      - jetbrains-mono-fonts
+    shell:
+      - zsh
+      - zsh-autosuggestions
+      - zsh-syntax-highlighting
+      - fzf
+      - zoxide
+      - bat
+      - btop
+      - fastfetch
+      - tmux
+      - tlrc
+      - neovim
+      - chezmoi
+      - git
+      - just
+      - cloc
+      - exiftool
+      - sl
+    apps:
+      - librewolf
+      - MozillaThunderbird
+      - discord
+      - steam
+      - gamemode
+      - gamescope
+      - mangohud
+      - vlc-codecs
+      - typst
+      - opencloud-desktop
+      - proton-vpn
+      - opencode
+      - plantuml
+      - graphviz
+      - tigervnc
+      - nvtop
+    network:
+      - netbird
+      - netbird-ui
+      - firewalld
+      - arp-scan
+      - openssh
+    dev:
+      - gcc-c++
+      - cmake
+      - meson
+      - nasm
+      - Bear
+      - autoconf
+      - automake
+      - libtool
+      - go
+      - golangci-lint
+      - cargo
+      - java-17-openjdk
+      - java-17-openjdk-devel
+      - dotnet-sdk-10.0
+      - python313-Flask
+      - python313-yamllint
+      - docker
+      - docker-compose
+      - kompose
+      - distrobox
+      - nix
+      - qemu-x86
+      - xorriso
+      - evtest
+      # -devel libs (niri/quickshell/wlroots-style builds)
+      - cairo-devel
+      - fontconfig-devel
+      - freetype2-devel
+      - glib2-devel
+      - gtk3-devel
+      - harfbuzz-devel
+      - librsvg-devel
+      - libwebkitgtk-6_0-4
+      - libwebp-devel
+      - libxkbcommon-devel
+      - libxml2-devel
+      - Mesa-libEGL-devel
+      - Mesa-libGLESv2-devel
+      - nlohmann_json-devel
+      - pango-devel
+      - readline-devel
+      - sdl2-compat-devel
+      - stb-devel
+      - tomlplusplus-devel
+      - wayland-devel
+      - wlroots-devel
+    system:
+      - dkms
+      - exfatprogs
+      - dosfstools
+      - ntfs-3g
+      - ntfsprogs
+      - nvme-cli
+      - numactl
+      - brightnessctl
+    nvidia:
+      - nvidia-open-driver-G07-signed-kmp-meta
+
+  # Installed from upstream .rpm downloads (not in any repo)
+  upstream_rpms:
+    bitwarden: "https://bitwarden.com/download/?app=desktop&platform=linux&variant=rpm"
+    vesktop: "github:Vencord/Vesktop:x86_64.rpm"
+    trilium: "github:TriliumNext/Trilium:linux-x64.rpm"

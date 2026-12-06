@@ -1,0 +1,14 @@
+{{- $name := promptStringOnce . "name" "Full name for git" -}}
+{{- $email := promptStringOnce . "email" "Email for git" -}}
+{{- $nvidia := promptBoolOnce . "nvidia" "Does this machine have an NVIDIA GPU (install proprietary driver)" -}}
+{{- $chassis := output "cat" "/sys/class/dmi/id/chassis_type" | trim -}}
+{{- $laptop := has $chassis (list "8" "9" "10" "14" "31" "32") }}
+
+[data]
+    name = {{ $name | quote }}
+    email = {{ $email | quote }}
+    nvidia = {{ $nvidia }}
+    laptop = {{ $laptop }}
+
+[git]
+    autoCommit = false
