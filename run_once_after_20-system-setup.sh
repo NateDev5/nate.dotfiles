@@ -2,7 +2,11 @@
 set -euo pipefail
 
 echo ">>> Default shell -> zsh"
-[ "$(getent passwd "$USER" | cut -d: -f7)" = /bin/zsh ] || sudo chsh -s /bin/zsh "$USER"
+if [ -x /bin/zsh ]; then
+  [ "$(getent passwd "$USER" | cut -d: -f7)" = /bin/zsh ] || sudo chsh -s /bin/zsh "$USER"
+else
+  echo "!!! zsh not installed, keeping current shell"
+fi
 
 echo ">>> Groups"
 sudo usermod -aG docker "$USER" || true
@@ -20,6 +24,8 @@ TOML
   sudo systemctl disable display-manager.service 2>/dev/null || true
   sudo systemctl enable greetd.service
   sudo systemctl set-default graphical.target
+else
+  echo "!!! noctalia-greeter-session missing, greetd not configured"
 fi
 
 echo ">>> Services"

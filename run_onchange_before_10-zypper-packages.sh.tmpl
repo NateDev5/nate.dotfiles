@@ -24,15 +24,31 @@ echo ">>> Switching multimedia packages to Packman"
 sudo zypper -n dup --from packman --allow-vendor-change || true
 
 echo ">>> Installing packages"
-sudo zypper -n install --auto-agree-with-licenses \
+wanted=(
 {{- range $group, $pkgs := .zypper.packages }}
 {{-   if or (ne $group "nvidia") $.nvidia }}
 {{-     range $pkgs }}
-  {{ . }} \
+  {{ . | quote }}
 {{-     end }}
 {{-   end }}
 {{- end }}
-  || echo "!!! some packages failed to install, check output above"
+)
+available="$(zypper -n -x se -t package --match-exact "${wanted[@]}" 2>/dev/null \
+  | grep '<solvable ' | grep -oE ' name="[^"]+"' | cut -d'"' -f2 | sort -u)"
+pkgs=(); failed=()
+for p in "${wanted[@]}"; do
+  if grep -qxF "$p" <<<"$available"; then pkgs+=("$p"); else failed+=("$p"); fi
+done
+[ ${#failed[@]} -gt 0 ] && echo "!!! not found in any repo: ${failed[*]}"
+
+if ! sudo zypper -n install --auto-agree-with-licenses "${pkgs[@]}"; then
+  echo "!!! batch install failed, retrying one by one"
+  for p in "${pkgs[@]}"; do
+    rpm -q "$p" &>/dev/null && continue
+    sudo zypper -n install --auto-agree-with-licenses "$p" || failed+=("$p")
+  done
+fi
+[ ${#failed[@]} -gt 0 ] && echo "!!! packages NOT installed: ${failed[*]}"
 
 echo ">>> Installing upstream RPMs"
 tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT
