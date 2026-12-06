@@ -129,3 +129,4 @@ zypper:
 
 flatpak:
   - com.bitwarden.desktop
+  - com.spotify.Client
